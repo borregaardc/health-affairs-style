@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text"
+       default-locale="en-US" demote-non-dropping-particle="sort-only">
+  <info>
+    <title>Health Affairs Vancouver</title>
+    <id>https://github.com/borregaardc/styles/raw/master/health-affairs-vancouver.csl</id>
+    <link href="http://www.zotero.org/styles/vancouver" rel="template"/>
+    <author>
+      <name>Cæcilie Borregaard Myrhøj</name>
+    </author>
+    <summary>Health Affairs Vancouver style without DOI, URL, or access dates.</summary>
+    <updated>2025-11-19T12:00:00+00:00</updated>
+  </info>
+
+  <!-- Remove URLs, DOIs, accessed dates -->
+  <macro name="access">
+    <text value=""/>
+  </macro>
+  <macro name="URL">
+    <text value=""/>
+  </macro>
+  <macro name="DOI">
+    <text value=""/>
+  </macro>
+
+  <!-- Year only -->
+  <macro name="issued">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <!-- Author et al. rule -->
+  <macro name="author">
+    <names variable="author" et-al-min="7" et-al-use-first="6">
+      <name form="short" delimiter=", "/>
+      <et-al prefix=", "/>
+    </names>
+  </macro>
+
+  <!-- Title -->
+  <macro name="title">
+    <text variable="title" text-case="sentence"/>
+  </macro>
+
+  <!-- Journal info -->
+  <macro name="journal">
+    <group delimiter=" ">
+      <text variable="container-title" form="short" font-style="italic"/>
+      <text macro="issued"/>
+      <group delimiter=";">
+        <text variable="volume"/>
+        <text variable="issue"/>
+      </group>
+      <text variable="page"/>
+    </group>
+  </macro>
+
+  <!-- In-text citation (superscript, Vancouver) -->
+  <citation collapse="citation-number">
+    <layout>
+      <text variable="citation-number" vertical-align="sup"/>
+    </layout>
+  </citation>
+
+  <!-- Bibliography -->
+  <bibliography et-al-min="7" et-al-use-first="6" second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" suffix=". "/>
+      <text macro="author" suffix=". "/>
+      <text macro="title" suffix=". "/>
+      <text macro="journal"/>
+    </layout>
+  </bibliography>
+
+</style>
